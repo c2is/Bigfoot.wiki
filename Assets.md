@@ -11,18 +11,16 @@ But that's not everything. Bigfoot uses assetic to manage assets inclusion into 
 
 The assets.yml file should be included into the admin config file (app/config/config_admin.yml) of your application, so that each bundle can add its assets to the assetic configuration. You can add your own assets in that same configuration aswell, and it'll be merged with the Bigfoot conf and included into the administration interface.
 
-`
-#app/config/config_admin.yml
-imports:
-    - { resource: "@BigfootDefaultThemeBundle/Resources/config/assets.yml" }
-    - { resource: "@BigfootNavigationBundle/Resources/config/assets.yml" }
-    - { resource: "@BigfootCoreBundle/Resources/config/assets.yml" }
+`#app/config/config_admin.yml`
+`imports:`
+    `- { resource: "@BigfootDefaultThemeBundle/Resources/config/assets.yml" }`
+    `- { resource: "@BigfootNavigationBundle/Resources/config/assets.yml" }`
+    `- { resource: "@BigfootCoreBundle/Resources/config/assets.yml" }`
 
-assetic:
-    assets:
-        admin_js:
-            inputs:
-                - '@ApplicationBundle/Resources/admin/js/custom.js'
-`
+`assetic:`
+    `assets:`
+        `admin_js:`
+            `inputs:`
+                `- '@ApplicationBundle/Resources/admin/js/custom.js'`
 
 Additionally, you will need to execute php app/console assetic:dump --env=admin command to properly generate the final css / js files used by the administration interface. We recommand not using the assetic controller because of an issue with assetic variable handling at the time of writing this documentation.
