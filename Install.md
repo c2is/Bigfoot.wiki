@@ -1,25 +1,29 @@
 Bigfoot Install
-=======
+===============
 
-Clone this project :
+Clone this project
 
     git clone git@github.com:c2is/Bigfoot.git your_project
 
-Install dependencies using composer :
+New! You can use composer to install Bigfoot
+
+    composer create-project bigfoot/bigfoot your_project dev-master
+
+Install dependencies using composer
 
     cd your_project
     curl -sS https://getcomposer.org/installer | php
     php composer.phar install
 
-**If you didn't set it up during the composer install**, setup your database through the Symfony standard distribution configuration web interface :
+**If you didn't set it up during the composer install**, setup your database through the Symfony standard distribution configuration web interface
 
     /app_dev.php/_configurator/step/0
     
-If you're using a database you didn't previously create, Doctrine can do it for you (this is a safe command you can use even if the database already exists) :
+If you're using a database you didn't previously create, Doctrine can do it for you (this is a safe command you can use even if the database already exists)
 
     php app/console doctrine:database:create
 
-Load the schema and the fixtures :
+Load the schema and the fixtures
 
     php app/console doctrine:schema:update --force
     php app/console doctrine:fixtures:load
@@ -42,7 +46,7 @@ Usage
 -----
 
 The Bigfoot administration interface is accessed in its specific environment named admin. It means the entry point is the admin.php file (or admin_dev.php for the debug mode), and the configuration is handled in the _admin suffixed files.
-The configuration setup looks like :
+The configuration setup looks like
 
 - app
     - config
@@ -53,7 +57,7 @@ The configuration setup looks like :
         - routing_admin.yml : contains routing configuration for the front office
 
 Default configuration only includes the administration interface routes in the admin environment.
-The administration interface is then available at :
+The administration interface is then available at
 
     http://localhost/admin(_dev).php/admin/
 
@@ -67,10 +71,10 @@ You can comment the content of the app/Resources/config/security.yml file to dis
 Assets
 ------
 
-The administration interface css and js are located in their respective bundles in vendor/ and are not accessible from the get go :
+The administration interface css and js are located in their respective bundles in vendor/ and are not accessible from the get go
 
     php app/console assets:install --symlink
 
-Default configuration doesn't use Assetic controller because of compatibility issues with assetic variables. That means you should dump the admin assets manually :
+Default configuration doesn't use Assetic controller because of compatibility issues with assetic variables. That means you should dump the admin assets manually
     
     php app/console assetic:dump --env=admin
