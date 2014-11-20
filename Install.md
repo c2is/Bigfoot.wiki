@@ -9,7 +9,11 @@ Clone this project
 New! You can use composer to install Bigfoot (that's instead of the git clone line above)
 
     cd /my/workspace
-    composer create-project bigfoot/bigfoot your_project dev-master
+    composer create-project bigfoot/bigfoot your_project
+
+At the time of writing this documentation, possible versions are ~2.2 or ~3.0, for example to install bigfoot v2:
+
+    composer create-project bigfoot/bigfoot your_project ~2.2
 
 Install dependencies using composer
 
