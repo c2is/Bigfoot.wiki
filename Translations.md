@@ -19,6 +19,7 @@ The translation entity, additionally to the translation name, domain and value, 
 It also defines a category for translations, in order to provide a way to filter through the translations in the administration interface. The category is derived from the translation name: it's a substring from the first character to the 2nd dot character in the translation name. For example the category for a translation named "form.user.name.label" would be "form.user".
 
 The Yaml repository files 
+-------------------------
 
 A sf2 command does the synchronization between the yaml files and the database:
 
@@ -60,3 +61,14 @@ Another command does the opposite and creates yaml files from existing translati
 
 Default behaviour is to not overwrite any existing file unless --overwrite option is given.
 This command can try to guess if each translation is pluralized or has line breaks with the --plural and --multiline options (-p and -m respectively).
+
+Translations from database
+--------------------------
+
+To enable the Bigfoot database loader for translations, you must create .db files in the /app/Resources/translations repository.
+You should create a file for each domain and each locale you use in your translations, for example:
+
+- messages.en.db
+- messages.fr.db
+- validators.en.db
+- validators.fr.db
